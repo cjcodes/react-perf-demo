@@ -58,11 +58,7 @@ function App() {
   const [end, setEnd] = useState(data[data.length - 1].t);
 
   const filterOptions = data.filter((_, i) => i % 20 == 0);
-
-  const filteredData = useMemo(
-    () => data.filter((e) => e.t >= start && e.t <= end),
-    [start, end],
-  );
+  const filteredData = data.filter((e) => e.t >= start && e.t <= end);
 
   return (
     <>
@@ -70,6 +66,13 @@ function App() {
         <Filter options={filterOptions} setValue={setStart} value={start} />
         {" - "}
         <Filter options={filterOptions} setValue={setEnd} value={end} />
+      </div>
+
+      <div className="card">
+        <p>
+          Change the filter above, then mash the count button fast to see the
+          bug.
+        </p>
       </div>
 
       <div className="card">

@@ -8,9 +8,8 @@ function App() {
   const [count, setCount] = useState(0);
 
   // overkill??!!
-  // const tenX = useMemo(() => count * 10, [count]);
-
-  const tenX = count * 10;
+  const tenX = useMemo(() => count * 10, [count]);
+  // const tenX = count * 10;
 
   return (
     <>

@@ -1,9 +1,9 @@
-import { memo, useCallback, useState } from "react";
+import { useState } from "react";
 
-const SubComponent = memo(function SubComponent({ click }) {
+function SubComponent() {
   console.log("Rendered SubComponent");
-  return <button onClick={click}>Another button</button>;
-});
+  return <button onClick={() => {}}>Another count button</button>;
+}
 
 /**
  * - memoization of SubComponent
@@ -15,20 +15,16 @@ const SubComponent = memo(function SubComponent({ click }) {
 function App() {
   const [count, setCount] = useState(0);
 
-  const increment = useCallback(() => {
-    setCount((c) => c + 1);
-  }, [setCount]);
-
   return (
     <>
       <h1>Hello, world!</h1>
 
       <div className="card">
-        <button onClick={increment}>count is {count}</button>
+        <button onClick={() => setCount((c) => c + 1)}>count is {count}</button>
       </div>
 
       <div className="card">
-        <SubComponent click={increment} />
+        <SubComponent />
       </div>
     </>
   );
